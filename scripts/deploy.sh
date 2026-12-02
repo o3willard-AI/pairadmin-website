@@ -14,6 +14,8 @@ sudo rsync -a \
   --exclude='.gitignore' \
   --exclude='.output' \
   --exclude='node_modules' \
+  --exclude='.github' \
+  --exclude='scripts' \
   "$SRC_DIR/" "$TARGET_DIR/"
 
 echo "Deployed. Verifying..."
