@@ -24,6 +24,6 @@ jobs:
           # script there. The script rsyncs the staged repo into the
           # live target (without --delete).
           rsync -az --delete-delay -e "ssh -i ~/.ssh/deploy_key" \
-            --exclude='.git' ./ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/tmp/deploy-stage/"
+            --exclude='.git' --exclude='node_modules' ./ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/tmp/deploy-stage-pairadmin/"
           ssh -i ~/.ssh/deploy_key "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
-            "sudo -n bash /tmp/deploy-stage/scripts/deploy.sh /tmp/deploy-stage"
+            "sudo -n bash /tmp/deploy-stage-pairadmin/scripts/deploy.sh /tmp/deploy-stage"
